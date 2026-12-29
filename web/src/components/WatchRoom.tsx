@@ -572,15 +572,15 @@ export const WatchRoom: React.FC<WatchRoomProps> = ({
   );
 
   return (
-    <div className="flex flex-col lg:flex-row h-[calc(100vh-4.25rem)] bg-transparent overflow-hidden relative z-10 p-2 sm:p-3 gap-3">
+    <div className="flex flex-col lg:flex-row min-h-[calc(100dvh-4.25rem)] lg:h-[calc(100dvh-4.25rem)] bg-transparent lg:overflow-hidden relative z-10 p-2 sm:p-3 gap-3">
       {/* Main Theater Stage */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto lg:overflow-hidden liquid-glass rounded-[26px] overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 lg:overflow-hidden liquid-glass rounded-[22px] sm:rounded-[26px] overflow-hidden">
         {/* Video Container */}
         <div
           ref={stageRef}
           onMouseMove={bumpControls}
           onTouchStart={bumpControls}
-          className="relative bg-black/90 flex-1 min-h-[240px] sm:min-h-[360px] flex items-center justify-center group select-none overflow-hidden"
+          className="relative bg-black/90 lg:flex-1 min-h-[260px] sm:min-h-[340px] flex items-center justify-center group select-none overflow-hidden"
         >
           {activeVideo ? (
             <video
@@ -790,7 +790,7 @@ export const WatchRoom: React.FC<WatchRoomProps> = ({
 
           {/* Top Overlay Bar (Title, Sync Status Pill, Drawer Toggle) */}
           <div
-            className={`absolute inset-x-0 top-0 z-20 px-4 py-3 bg-gradient-to-b from-black/75 via-black/30 to-transparent flex items-center justify-between gap-3 transition-opacity duration-200 ${controlsVisible || !playbackState.isPlaying ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            className={`absolute inset-x-0 top-0 z-30 px-4 py-3 bg-gradient-to-b from-black/75 via-black/30 to-transparent flex items-center justify-between gap-3 transition-opacity duration-200 ${controlsVisible || !playbackState.isPlaying || showSyncPopover || showRateMenu || showSubMenu ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -925,7 +925,7 @@ export const WatchRoom: React.FC<WatchRoomProps> = ({
           {/* Floating Bottom Custom Player Controls */}
           {activeVideo && (
             <div
-              className={`absolute inset-x-3 sm:inset-x-4 bottom-3 z-20 liquid-glass rounded-2xl px-4 py-3 space-y-2.5 transition-opacity duration-200 ${controlsVisible || !playbackState.isPlaying ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              className={`absolute inset-x-3 sm:inset-x-4 bottom-3 z-20 liquid-glass rounded-2xl px-4 py-3 space-y-2.5 transition-opacity duration-200 ${controlsVisible || !playbackState.isPlaying || showSyncPopover || showRateMenu || showSubMenu ? 'opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
             >
               {/* Seek Bar */}

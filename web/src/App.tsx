@@ -279,61 +279,62 @@ export function App() {
       <AmbientBackdrop />
 
       {/* Floating Apple visionOS Liquid Glass Top Navbar */}
-      <div className="sticky top-0 z-40 px-3 sm:px-5 pt-2.5 pb-1">
-        <header className="h-14 liquid-pill rounded-full px-3 sm:px-4 flex items-center justify-between gap-2 sm:gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
+      <div className="sticky top-0 z-40 px-2.5 sm:px-5 pt-2.5 pb-1">
+        <header className="h-13 sm:h-14 liquid-pill rounded-full px-2.5 sm:px-4 py-1.5 flex items-center justify-between gap-1.5 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setView('library')}
               className="flex items-center gap-2 shrink-0"
+              aria-label="Local Tube Home"
             >
-              <div className="w-8 h-8 rounded-xl liquid-cta flex items-center justify-center">
-                <Film className="w-4 h-4 text-white" />
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl liquid-cta flex items-center justify-center">
+                <Film className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
               </div>
               <span className="font-bold tracking-tight text-white hidden sm:inline">
                 Local Tube
               </span>
             </button>
 
-            <nav className="flex items-center bg-black/35 border border-white/10 rounded-full p-0.5">
+            <nav className="flex items-center bg-black/35 border border-white/10 rounded-full p-0.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setView('library')}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 transition ${
+                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition ${
                   view === 'library'
                     ? 'bg-white text-black shadow-sm'
                     : 'text-zinc-300 hover:text-white'
                 }`}
               >
-                <Library className="w-3.5 h-3.5" />
-                Library
+                <Library className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <span>Library</span>
               </button>
               <button
                 type="button"
                 onClick={() => setView('watch')}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 transition ${
+                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap transition ${
                   view === 'watch'
                     ? 'liquid-cta'
                     : 'text-zinc-300 hover:text-white'
                 }`}
               >
-                <Tv className="w-3.5 h-3.5" />
-                Theater
+                <Tv className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <span>Theater</span>
                 {party.playbackState.videoId && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                 )}
               </button>
             </nav>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             {effectiveIsHost && (
-              <span className="hidden lg:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/18 border border-amber-400/35 text-amber-200 text-xs font-semibold">
+              <span className="hidden lg:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/18 border border-amber-400/35 text-amber-200 text-xs font-semibold whitespace-nowrap">
                 <Crown className="w-3.5 h-3.5" /> Host
               </span>
             )}
 
-            <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/12 text-xs text-zinc-200">
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/12 text-xs text-zinc-200 whitespace-nowrap">
               <Users className="w-3.5 h-3.5 text-emerald-400" />
               {party.viewers.length}
             </div>
@@ -342,7 +343,7 @@ export function App() {
               type="button"
               onClick={() => setShowLanding(true)}
               title="Landing Page & Download .exe"
-              className="p-2 sm:px-3 sm:py-1.5 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/12 text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 transition"
+              className="p-1.5 sm:px-3 sm:py-1.5 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/12 text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 shrink-0 transition"
             >
               <Home className="w-3.5 h-3.5" />
               <span className="hidden md:inline">Home</span>
@@ -361,10 +362,11 @@ export function App() {
             <button
               type="button"
               onClick={() => setQrOpen(true)}
-              className="px-3.5 py-1.5 rounded-full liquid-cta text-xs font-bold inline-flex items-center gap-1.5 transition"
+              className="px-2.5 sm:px-3.5 py-1.5 rounded-full liquid-cta text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0 transition"
             >
-              <QrCode className="w-3.5 h-3.5" />
-              <span>{effectiveIsHost ? 'Share / Host' : 'Invite'}</span>
+              <QrCode className="w-3.5 h-3.5 shrink-0" />
+              <span className="sm:hidden">{effectiveIsHost ? 'Share' : 'Invite'}</span>
+              <span className="hidden sm:inline">{effectiveIsHost ? 'Share / Host' : 'Invite'}</span>
             </button>
           </div>
         </header>
